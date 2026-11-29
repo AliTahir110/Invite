@@ -8,7 +8,11 @@ http.createServer((req, res) => {
   let url;
   try { url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end(); return; }
-  const file = url === '/' || url === '/bride/mehendireception' || url === '/bride/mehendireception/' ? path.join(root, 'index.html') : path.resolve(root, '.' + url);
+  const file = url === '/nikah' || url === '/nikah/'
+    ? path.join(root, 'nikkah.html')
+    : url === '/' || url === '/bride/mehendireception' || url === '/bride/mehendireception/'
+      ? path.join(root, 'index.html')
+      : path.resolve(root, '.' + url);
   if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) { res.writeHead(404).end('Not found'); return; }
